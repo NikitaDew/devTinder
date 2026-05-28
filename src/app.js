@@ -2,18 +2,26 @@ const express = require("express");
 
 const app = express();
 
-
-
-app.use("/test",(req, res)=>{
-    res.send("test page")
+app.get("/user",(req, res)=>{
+    res.send("user get request")
 })
 
-app.use("/hello", (req, res)=>{
-    res.send("hellloooooo")
+app.post("/user", (req, res)=>{
+    res.send("uset post request")
+})
+
+app.patch("/user", (req, res)=>{
+    //update
+    res.send("user updated successfully")
+})
+
+app.delete("/user", (req, res)=>{
+    //delete
+    res.send("user deleted successfully")
 })
 
 app.use("/", (req, res)=>{
-    res.send("Home Page")
+    res.send("output for all other path ")
 })
 
 app.listen("7777",()=>{
