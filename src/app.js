@@ -1,27 +1,24 @@
 const express = require("express");
 
+const {userAuth, adminAuth} = require("./middlewares/auth")
+
 const app = express();
 
-app.get("/user",(req, res)=>{
-    res.send("user get request")
+app.use("/user",userAuth,(req, res, next)=>{
+    console.log("route handler 1")
+    res.send("route handler 1")
+}
+)
+app.use("/admin", adminAuth)
+
+app.use("/admin/login",(req, res)=>{
+    console.log("admin handler login")
+    res.send("admin handler login")
 })
 
-app.post("/user", (req, res)=>{
-    res.send("uset post request")
-})
-
-app.patch("/user", (req, res)=>{
-    //update
-    res.send("user updated successfully")
-})
-
-app.delete("/user", (req, res)=>{
-    //delete
-    res.send("user deleted successfully")
-})
-
-app.use("/", (req, res)=>{
-    res.send("output for all other path ")
+app.use("/admin/getAllData",(req, res)=>{
+    console.log("admin handler getAllData")
+    res.send("getting all data")
 })
 
 app.listen("7777",()=>{
